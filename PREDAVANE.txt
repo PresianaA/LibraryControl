@@ -1,7 +1,7 @@
-Име и клас:
-GitHub хранилище (URL):
-Pull Request (URL):
-Име на branch:
-Брой успешни тестови случая:
-Брой неуспешни тестови случая:
-Кратко описание на поправената грешка:
+Име и клас:Пресияна 12г
+GitHub хранилище (URL):https://github.com/PresianaA/LibraryControl
+Pull Request (URL):https://github.com/PresianaA/LibraryControl/pull/1
+Име на branch:master
+Брой успешни тестови случая:8
+Брой неуспешни тестови случая:0
+Кратко описание на поправената грешка:Премахване на '=' преди 5, пoнеже трябва да е до 5 ,не и 5.
