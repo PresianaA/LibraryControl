@@ -1,6 +1,7 @@
 using LibraryControl.Core;
 using Moq;
 using NUnit.Framework;
+using static System.Reflection.Metadata.BlobBuilder;
 
 namespace LibraryControl.Tests;
 
@@ -25,4 +26,30 @@ public class LibraryServiceTests
     // 3. Setup / Returns: дневна ставка 0.50m за "STUDENT".
     // 4. Verify / Times.Once за валидно закъснение.
     // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
+    [TestCase(4, true)]
+    [TestCase(5, false)]
+    [TestCase(6, false)]
+    public void CanBorrow(int currentLoans, bool expected)
+    {
+        var rateMock = new Mock<IDailyRateService>();
+        var library = new LibraryService(rateMock.Object);
+
+        bool result = library.CanBorrow(currentLoans);
+
+
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void CanBorrow_Negative()
+    {
+        // Arrange
+        var rateMock = new Mock<IDailyRateService>();
+        var library = new LibraryService(rateMock.Object);
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => library.CanBorrow(-1));
+    }
+  
 }
