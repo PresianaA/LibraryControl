@@ -16,6 +16,7 @@ public class LibraryServiceTests
         var library = new LibraryService(rateMock.Object);
 
         bool result = library.CanBorrow(0);
+      
 
         Assert.That(result, Is.True);
     }
@@ -43,13 +44,66 @@ public class LibraryServiceTests
     [Test]
     public void CanBorrow_Negative()
     {
-        // Arrange
+
         var rateMock = new Mock<IDailyRateService>();
         var library = new LibraryService(rateMock.Object);
 
-        // Act & Assert
         Assert.Throws<ArgumentOutOfRangeException>(
             () => library.CanBorrow(-1));
     }
+    [Test]
+    public void CalculatelFine_Student()
+    {
+        var rateMock = new Mock<IDailyRateService>();
+
+        rateMock.Setup(x => x.GetDailyRate("STUDENT"))
+            .Returns(0.50m);
+
+        var library = new LibraryService(rateMock.Object);
+
+    
+        decimal result = library.CalculateFine(4, "STUDENT");
+
+    
+        Assert.That(result, Is.EqualTo(2.00m));
+
+
+    }
+
+    [Test]
+    public void CalculateFine_Once()
+    {
   
+        var rateMock = new Mock<IDailyRateService>();
+
+        rateMock.Setup(x => x.GetDailyRate("STUDENT"))
+            .Returns(0.50m);
+
+        var library = new LibraryService(rateMock.Object);
+
+
+        library.CalculateFine(4, "STUDENT");
+
+        rateMock.Verify(
+            x => x.GetDailyRate("STUDENT"),
+            Times.Once());
+    }
+    [Test]
+   
+    public void Calculate_NoLate()
+    {
+   
+        var rateMock = new Mock<IDailyRateService>();
+
+        var library = new LibraryService(rateMock.Object);
+
+  
+        library.CalculateFine(0, "STUDENT");
+
+        rateMock.Verify(
+            x => x.GetDailyRate(It.IsAny<string>()),
+            Times.Never());
+    }
+
+    
 }
